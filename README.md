@@ -16,4 +16,26 @@ The CLI emits one JSON object per FASTA record. ORF coordinates are zero-based, 
 
 ## Contributing
 
-Report reproducible bugs with example sequences and expected output. Include tests for proposed fixes. Disclose AI-assisted changes, and independently verify biological and computational claims. Before redistribution or external code contributions, the owner should choose an appropriate source-code license.
+Report reproducible bugs with example sequences and expected output. Include tests for proposed fixes. Disclose AI-assisted changes, and independently verify biological and computational claims. The project is licensed under MIT. See CONTRIBUTING.md.
+
+## New in 0.2.0
+
+```python
+from bioseq.alignment import align
+from bioseq.protein import analyze_protein
+from bioseq.phylogeny import upgma
+print(align("ACG", "AG"))
+print(align("TTACGT", "GGACGA", local=True))
+print(analyze_protein("ACDE"))
+print(upgma({"a":"AAAA","b":"AAAT","c":"TTTT"}))
+```
+
+Alignment uses linear gap costs and literal character matches, not substitution matrices. UPGMA uses p-distance on equally long, gap-free ACGT alignments and assumes a molecular clock. Protein mass is approximate average mass of an unmodified linear peptide.
+
+## Browser interface
+
+Open docs/index.html locally, or configure GitHub Pages to deploy from main /docs after merging. Analysis runs locally in the browser. The browser currently supports DNA summary, translation and pairwise alignment, not protein or tree analysis.
+
+## Distribution
+
+Run `python -m pip install build twine`, `python -m build`, and `python -m twine check dist/*`. Publication requires a PyPI account, an available distribution name and authentication. No package has been published yet.
