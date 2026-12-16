@@ -4,9 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bioseq-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Small educational DNA sequence analysis toolkit"
 requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/Sourajit4040/-bioseq-toolkit"
 
 [project.scripts]
 bioseq = "bioseq.__main__:main"
