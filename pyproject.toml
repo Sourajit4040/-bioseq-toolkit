@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioseq-toolkit"
+version = "0.1.0"
+description = "Small educational DNA sequence analysis toolkit"
+requires-python = ">=3.10"
+
+[project.scripts]
+bioseq = "bioseq.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
